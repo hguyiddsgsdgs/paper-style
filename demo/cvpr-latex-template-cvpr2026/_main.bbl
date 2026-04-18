@@ -1,0 +1,152 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Absil et~al.(2008)Absil, Mahony, and Sepulchre]{absil2008optimization}
+P-A Absil, Robert Mahony, and Rodolphe Sepulchre.
+\newblock \emph{Optimization algorithms on matrix manifolds}.
+\newblock Princeton University Press, 2008.
+
+\bibitem[B{\'e}cigneul and Ganea(2019)]{becigneul2019riemannian}
+Gary B{\'e}cigneul and Octavian-Eugen Ganea.
+\newblock Riemannian adaptive optimization methods.
+\newblock In \emph{ICLR}, 2019.
+
+\bibitem[Bonnabel(2013)]{bonnabel2013stochastic}
+Silvere Bonnabel.
+\newblock Stochastic gradient descent on riemannian manifolds.
+\newblock \emph{IEEE Transactions on Automatic Control}, 58\penalty0
+  (9):\penalty0 2217--2229, 2013.
+
+\bibitem[Bronstein et~al.(2017)Bronstein, Bruna, LeCun, Szlam, and
+  Vandergheynst]{bronstein2017geometric}
+Michael~M Bronstein, Joan Bruna, Yann LeCun, Arthur Szlam, and Pierre
+  Vandergheynst.
+\newblock Geometric deep learning: going beyond euclidean data.
+\newblock \emph{IEEE Signal Processing Magazine}, 34\penalty0 (4):\penalty0
+  18--42, 2017.
+
+\bibitem[Brooks et~al.(2019)Brooks, Schwander, Barbaresco, Schneider, and
+  Cord]{brooks2019riemannian}
+Daniel Brooks, Olivier Schwander, Fr{\'e}d{\'e}ric Barbaresco, Jean-Yves
+  Schneider, and Matthieu Cord.
+\newblock Riemannian batch normalization for spd neural networks.
+\newblock In \emph{NeurIPS}, pages 15463--15474, 2019.
+
+\bibitem[Chakraborty et~al.(2020)Chakraborty, Bouza, Manton, and
+  Vemuri]{chakraborty2020manifoldnet}
+Rudrasis Chakraborty, Jose Bouza, Jonathan Manton, and Baba~C Vemuri.
+\newblock Manifoldnet: A deep neural network for manifold-valued data with
+  applications.
+\newblock \emph{IEEE TPAMI}, 44\penalty0 (2):\penalty0 799--810, 2020.
+
+\bibitem[Cohen and Welling(2016)]{cohen2016group}
+Taco Cohen and Max Welling.
+\newblock Group equivariant convolutional networks.
+\newblock In \emph{ICML}, pages 2990--2999, 2016.
+
+\bibitem[Esteves et~al.(2018)Esteves, Allen-Blanchette, Makadia, and
+  Daniilidis]{esteves2018learning}
+Carlos Esteves, Christine Allen-Blanchette, Ameesh Makadia, and Kostas
+  Daniilidis.
+\newblock Learning so(3) equivariant representations with spherical cnns.
+\newblock In \emph{ECCV}, pages 52--68, 2018.
+
+\bibitem[Finzi et~al.(2020)Finzi, Stanton, Izmailov, and
+  Wilson]{finzi2020generalizing}
+Marc Finzi, Samuel Stanton, Pavel Izmailov, and Andrew~Gordon Wilson.
+\newblock Generalizing convolutional neural networks for equivariance to lie
+  groups on arbitrary continuous data.
+\newblock In \emph{ICML}, pages 3165--3176, 2020.
+
+\bibitem[Huang and Van~Gool(2017)]{huang2017building}
+Zhiwu Huang and Luc Van~Gool.
+\newblock Building deep networks on grassmann manifolds.
+\newblock In \emph{AAAI}, pages 3279--3286, 2017.
+
+\bibitem[Kipf and Welling(2017)]{kipf2017semi}
+Thomas~N Kipf and Max Welling.
+\newblock Semi-supervised classification with graph convolutional networks.
+\newblock In \emph{ICLR}, 2017.
+
+\bibitem[Kondor and Trivedi(2018)]{kondor2018generalization}
+Risi Kondor and Shubhendu Trivedi.
+\newblock On the generalization of equivariance and convolution in neural
+  networks to the action of compact groups.
+\newblock In \emph{ICML}, pages 2747--2755, 2018.
+
+\bibitem[Levinson et~al.(2020)Levinson, Esteves, Chen, Snavely, Kanazawa,
+  Rostamizadeh, and Makadia]{levinson2020analysis}
+Jake Levinson, Carlos Esteves, Kefan Chen, Noah Snavely, Angjoo Kanazawa,
+  Afshin Rostamizadeh, and Ameesh Makadia.
+\newblock An analysis of svd for deep rotation estimation.
+\newblock In \emph{NeurIPS}, 2020.
+
+\bibitem[Peretroukhin et~al.(2020)Peretroukhin, Giamou, Rosen, Greene, Roy, and
+  Kelly]{peretroukhin2020smooth}
+Valentin Peretroukhin, Matthew Giamou, David~M Rosen, W~Nicholas Greene,
+  Nicholas Roy, and Jonathan Kelly.
+\newblock A smooth representation of belief over so(3) for deep rotation
+  learning with uncertainty.
+\newblock In \emph{RSS}, 2020.
+
+\bibitem[Roweis and Saul(2000)]{roweis2000nonlinear}
+Sam~T Roweis and Lawrence~K Saul.
+\newblock Nonlinear dimensionality reduction by locally linear embedding.
+\newblock \emph{Science}, 290\penalty0 (5500):\penalty0 2323--2326, 2000.
+
+\bibitem[Savva et~al.(2017)Savva, Yu, Su, Aono, Chen, Cohen-Or, Deng, Su, Bai,
+  Bai, et~al.]{savva2017shrec17}
+Manolis Savva, Fisher Yu, Hao Su, Masaki Aono, Bing Chen, Daniel Cohen-Or,
+  Weiming Deng, Hang Su, Song Bai, Xiang Bai, et~al.
+\newblock Large-scale 3d shape retrieval from shapenet core55.
+\newblock In \emph{Eurographics Workshop on 3D Object Retrieval}, 2017.
+
+\bibitem[Tenenbaum et~al.(2000)Tenenbaum, De~Silva, and
+  Langford]{tenenbaum2000global}
+Joshua~B Tenenbaum, Vin De~Silva, and John~C Langford.
+\newblock A global geometric framework for nonlinear dimensionality reduction.
+\newblock \emph{Science}, 290\penalty0 (5500):\penalty0 2319--2323, 2000.
+
+\bibitem[Thomas et~al.(2018)Thomas, Smidt, Kearnes, Yang, Li, Kohlhoff, and
+  Riley]{thomas2018tensor}
+Nathaniel Thomas, Tess Smidt, Steven Kearnes, Lusann Yang, Li Li, Kai Kohlhoff,
+  and Patrick Riley.
+\newblock Tensor field networks: Rotation-and translation-equivariant neural
+  networks for 3d point clouds.
+\newblock 2018.
+
+\bibitem[Van~Essen et~al.(2013)Van~Essen, Smith, Barch, Behrens, Yacoub,
+  Ugurbil, Consortium, et~al.]{van2013wu}
+David~C Van~Essen, Stephen~M Smith, Deanna~M Barch, Timothy~EJ Behrens, Essa
+  Yacoub, Kamil Ugurbil, WU-Minn~HCP Consortium, et~al.
+\newblock The wu-minn human connectome project: an overview.
+\newblock \emph{Neuroimage}, 80:\penalty0 62--79, 2013.
+
+\bibitem[Veli{\v{c}}kovi{\'c} et~al.(2018)Veli{\v{c}}kovi{\'c}, Cucurull,
+  Casanova, Romero, Lio, and Bengio]{velivckovic2018graph}
+Petar Veli{\v{c}}kovi{\'c}, Guillem Cucurull, Arantxa Casanova, Adriana Romero,
+  Pietro Lio, and Yoshua Bengio.
+\newblock Graph attention networks.
+\newblock In \emph{ICLR}, 2018.
+
+\bibitem[Weiler and Cesa(2019)]{weiler2019general}
+Maurice Weiler and Gabriele Cesa.
+\newblock General e(2)-equivariant steerable cnns.
+\newblock In \emph{NeurIPS}, pages 14334--14345, 2019.
+
+\bibitem[Wu et~al.(2015)Wu, Song, Khosla, Yu, Zhang, Tang, and Xiao]{wu20153d}
+Zhirong Wu, Shuran Song, Aditya Khosla, Fisher Yu, Linguang Zhang, Xiaoou Tang,
+  and Jianxiong Xiao.
+\newblock 3d shapenets: A deep representation for volumetric shapes.
+\newblock In \emph{CVPR}, pages 1912--1920, 2015.
+
+\bibitem[Zhou et~al.(2019)Zhou, Barnes, Lu, Yang, and Li]{zhou2019continuity}
+Yi Zhou, Connelly Barnes, Jingwan Lu, Jimei Yang, and Hao Li.
+\newblock On the continuity of rotation representations in neural networks.
+\newblock In \emph{CVPR}, pages 5745--5753, 2019.
+
+\end{thebibliography}

@@ -1,0 +1,78 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+In this section, we provide rigorous theoretical foundations for Riemannian Neural Networks. We prove equivariance properties, establish universal approximation guarantees, and analyze the geometric properties of our operators.
+
+\subsection{Equivariance to Isometric Transformations}
+
+\begin{theorem}[Isometric Equivariance]
+\label{thm:equivariance}
+Let $\phi: \mathcal{M} \to \mathcal{M}$ be an isometry (distance-preserving map). The geodesic convolution operator satisfies:
+\begin{equation}
+(f \circ \phi) \star_g w = (f \star_g w) \circ \phi,
+\end{equation}
+for any signal $f: \mathcal{M} \to \mathbb{R}^C$ and filter $w$.
+\end{theorem}
+
+\begin{proof}
+Since $\phi$ is an isometry, it preserves geodesic distances: $d_g(\phi(p), \phi(q)) = d_g(p,q)$. For any point $p \in \mathcal{M}$:
+\begin{align}
+((f \circ \phi) \star_g w)(p) &= \int_{B_r(p)} w(\log_p(q)) \cdot f(\phi(q)) \, d\mu_g(q) \\
+&= \int_{B_r(\phi^{-1}(p))} w(\log_{\phi^{-1}(p)}(q')) \cdot f(q') \, d\mu_g(q') \\
+&= (f \star_g w)(\phi^{-1}(p)) = ((f \star_g w) \circ \phi)(p),
+\end{align}
+where we used the change of variables $q' = \phi(q)$ and the fact that isometries preserve the volume measure.
+\end{proof}
+
+\subsection{Universal Approximation}
+
+\begin{theorem}[Universal Approximation on Compact Manifolds]
+\label{thm:universal}
+Let $\mathcal{M}$ be a compact Riemannian manifold and $f: \mathcal{M} \to \mathbb{R}$ be a continuous function. For any $\epsilon > 0$, there exists a Riemannian neural network $\mathcal{N}$ with sufficient depth and width such that:
+\begin{equation}
+\sup_{p \in \mathcal{M}} |f(p) - \mathcal{N}(p)| < \epsilon.
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+The proof follows three steps:
+\begin{enumerate}
+    \item \textbf{Local approximation:} On each geodesic ball $B_r(p_i)$, the exponential map $\exp_{p_i}$ provides a local diffeomorphism to the tangent space. In this local chart, standard universal approximation theorems apply.
+
+    \item \textbf{Partition of unity:} Cover $\mathcal{M}$ with finitely many geodesic balls $\{B_r(p_i)\}_{i=1}^N$ (possible by compactness). Construct a smooth partition of unity $\{\psi_i\}$ subordinate to this cover.
+
+    \item \textbf{Global approximation:} Approximate $f$ locally on each ball using a sub-network $\mathcal{N}_i$, then combine:
+    \begin{equation}
+    \mathcal{N}(p) = \sum_{i=1}^N \psi_i(p) \cdot \mathcal{N}_i(p).
+    \end{equation}
+    The geodesic convolution naturally implements this local-to-global construction.
+\end{enumerate}
+\end{proof}
+
+\subsection{Stability and Lipschitz Continuity}
+
+\begin{proposition}[Lipschitz Continuity]
+\label{prop:lipschitz}
+The geodesic convolution operator is Lipschitz continuous with respect to the Riemannian metric. Specifically, for signals $f_1, f_2: \mathcal{M} \to \mathbb{R}^C$:
+\begin{equation}
+\|f_1 \star_g w - f_2 \star_g w\|_{L^2} \leq L \cdot \|f_1 - f_2\|_{L^2},
+\end{equation}
+where $L$ depends on the filter norm $\|w\|$ and the manifold geometry.
+\end{proposition}
+
+This stability property ensures that small perturbations in input do not cause large changes in output, which is crucial for robustness.
+
+\subsection{Geometric Properties}
+
+\textbf{Curvature Adaptation.} Unlike Euclidean convolutions, geodesic convolutions automatically adapt to local curvature. In regions of high curvature, geodesic neighborhoods are smaller (in ambient space), naturally focusing on more local features.
+
+\textbf{Parallel Transport Preservation.} Our parallel transport pooling preserves the geometric relationship between features:
+
+\begin{proposition}[Angle Preservation]
+Let $v_1, v_2 \in T_p\mathcal{M}$ be tangent vectors. Parallel transport preserves their inner product:
+\begin{equation}
+g_q(\Gamma_{p \to q}(v_1), \Gamma_{p \to q}(v_2)) = g_p(v_1, v_2).
+\end{equation}
+\end{proposition}
+
+This ensures that pooled features maintain their geometric relationships, unlike Euclidean pooling which can distort manifold structure.

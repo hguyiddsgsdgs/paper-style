@@ -1,0 +1,32 @@
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[scale=0.7]
+        % Network architecture
+        \node[draw, rectangle, fill=blue!20, minimum width=2cm, minimum height=0.8cm] (input) at (0,0) {Input};
+        \node[draw, rectangle, fill=green!20, minimum width=2cm, minimum height=0.8cm] (conv1) at (0,-1.5) {GeoConv};
+        \node[draw, rectangle, fill=orange!20, minimum width=2cm, minimum height=0.8cm] (act1) at (0,-2.5) {ExpMap};
+        \node[draw, rectangle, fill=green!20, minimum width=2cm, minimum height=0.8cm] (conv2) at (0,-3.5) {GeoConv};
+        \node[draw, rectangle, fill=red!20, minimum width=2cm, minimum height=0.8cm] (pool) at (0,-4.5) {PTPool};
+        \node[draw, rectangle, fill=green!20, minimum width=2cm, minimum height=0.8cm] (conv3) at (0,-5.5) {GeoConv};
+        \node[draw, rectangle, fill=orange!20, minimum width=2cm, minimum height=0.8cm] (act2) at (0,-6.5) {ExpMap};
+        \node[draw, rectangle, fill=blue!20, minimum width=2cm, minimum height=0.8cm] (output) at (0,-7.5) {Output};
+
+        % Arrows
+        \draw[->, thick] (input) -- (conv1);
+        \draw[->, thick] (conv1) -- (act1);
+        \draw[->, thick] (act1) -- (conv2);
+        \draw[->, thick] (conv2) -- (pool);
+        \draw[->, thick] (pool) -- (conv3);
+        \draw[->, thick] (conv3) -- (act2);
+        \draw[->, thick] (act2) -- (output);
+
+        % Channel annotations
+        \node[right=0.3cm of input] {\small $C_0$};
+        \node[right=0.3cm of conv1] {\small $C_1=64$};
+        \node[right=0.3cm of conv2] {\small $C_2=128$};
+        \node[right=0.3cm of pool] {\small $C_2/2$};
+        \node[right=0.3cm of conv3] {\small $C_3=256$};
+    \end{tikzpicture}
+    \caption{\textbf{Riemannian Neural Network Architecture.} The network alternates between geodesic convolution (GeoConv), exponential map activations (ExpMap), and parallel transport pooling (PTPool). All operations preserve manifold structure.}
+    \label{fig:architecture}
+\end{figure}

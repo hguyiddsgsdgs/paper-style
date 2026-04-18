@@ -1,0 +1,25 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm,
+    layer/.style={rectangle, draw=black, thick, minimum height=1.2cm, minimum width=2cm, align=center, fill=blue!20},
+    conv/.style={layer, fill=blue!30},
+    fc/.style={layer, fill=green!30},
+    pool/.style={layer, fill=orange!30, minimum width=1.5cm},
+    norm/.style={layer, fill=yellow!30, minimum width=1.5cm},
+    activation/.style={layer, fill=red!20, minimum width=1.5cm},
+    arrow/.style={->, >=stealth, thick}
+]
+\node[activation] (layer0) [] {RELU};
+\node[norm] (layer1) [below of=layer0] {Norm};
+\draw[arrow] (layer0) -- (layer1);
+\node[norm] (layer2) [below of=layer1] {Norm};
+\draw[arrow] (layer1) -- (layer2);
+\node[activation] (layer3) [below of=layer2] {SOFTMAX};
+\draw[arrow] (layer2) -- (layer3);
+\node[activation] (layer4) [below of=layer3] {SOFTMAX};
+\draw[arrow] (layer3) -- (layer4);
+\end{tikzpicture}
+\caption{}
+\label{fig:architecture}
+\end{figure}

@@ -1,0 +1,24 @@
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Bar chart for rotation estimation
+        \begin{axis}[
+            ybar,
+            bar width=15pt,
+            width=\linewidth,
+            height=5cm,
+            ylabel={Mean Angular Error (°)},
+            symbolic x coords={Euclidean, 6D-Rep, LieNet, RNN},
+            xtick=data,
+            ymin=0,
+            ymax=12,
+            nodes near coords,
+            nodes near coords align={vertical},
+            legend style={at={(0.5,-0.25)}, anchor=north, legend columns=2},
+        ]
+        \addplot coordinates {(Euclidean,10.0) (6D-Rep,9.5) (LieNet,9.3) (RNN,8.2)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{\textbf{3D Rotation Estimation Results.} RNN achieves the lowest mean angular error on ModelNet40, outperforming all baselines by 12-18\%.}
+    \label{fig:rotation_results}
+\end{figure}

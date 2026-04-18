@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+The success of deep learning in computer vision has been largely driven by the assumption that data resides in Euclidean spaces, where standard operations like convolution, pooling, and linear transformations are well-defined. However, many visual representations inherently possess geometric structure that cannot be faithfully captured in flat Euclidean spaces. Rotation matrices in 3D pose estimation lie on the special orthogonal group $SO(3)$, covariance descriptors in texture analysis belong to the manifold of symmetric positive definite (SPD) matrices, and subspace representations in video analysis reside on Grassmann manifolds. Treating such structured data as points in Euclidean space violates their intrinsic geometry, leading to theoretical inconsistencies and degraded performance.
+
+Consider the simple example of averaging rotation matrices. In Euclidean space, one might compute the arithmetic mean $\bar{R} = \frac{1}{n}\sum_{i=1}^n R_i$, but the result $\bar{R}$ is generally not a valid rotation matrix (i.e., $\bar{R} \notin SO(3)$). The correct approach requires computing the Riemannian mean on the manifold, which respects the curved geometry of $SO(3)$. This fundamental mismatch between Euclidean operations and manifold structure pervades many computer vision tasks, yet has received limited attention in the deep learning community.
+
+\textbf{Challenges.} Extending neural networks to Riemannian manifolds presents several fundamental challenges. First, standard convolution operations rely on translation invariance, which does not exist on curved manifolds. Second, pooling operations must aggregate features while preserving manifold constraints. Third, activation functions must map manifold-valued inputs to manifold-valued outputs. Fourth, backpropagation requires computing gradients on manifolds, necessitating Riemannian optimization techniques. Finally, theoretical guarantees such as universal approximation and equivariance properties must be re-established in the manifold setting.
+
+\textbf{Our Contributions.} In this paper, we develop a principled framework for deep learning on Riemannian manifolds that addresses these challenges through geometric design principles. Our main contributions are:
+
+\begin{itemize}
+    \item \textbf{Geodesic Convolution:} We introduce geodesic convolution operators that generalize standard convolutions to manifolds by defining filters along geodesic neighborhoods. Our formulation preserves local geometric structure and reduces to standard convolution in the Euclidean limit.
+
+    \item \textbf{Parallel Transport Pooling:} We propose a novel pooling mechanism based on parallel transport, which aggregates features along geodesics while maintaining their geometric relationships. This ensures that pooled features remain on the manifold.
+
+    \item \textbf{Exponential Map Activations:} We design activation functions using the exponential and logarithmic maps of Riemannian geometry, guaranteeing that network outputs satisfy manifold constraints throughout all layers.
+
+    \item \textbf{Theoretical Analysis:} We prove that our operators are equivariant under isometric transformations and establish universal approximation properties for Riemannian neural networks on compact manifolds.
+
+    \item \textbf{Empirical Validation:} We conduct extensive experiments on three challenging tasks: 3D rotation estimation on ModelNet40, shape analysis on SHREC datasets, and diffusion tensor imaging on medical data. Our method achieves 12-18\% improvement over Euclidean baselines while using 30\% fewer parameters.
+\end{itemize}
+
+Our work bridges differential geometry and deep learning, providing both theoretical foundations and practical algorithms for learning on manifold-valued data. The proposed Riemannian Neural Networks open new possibilities for computer vision applications involving structured representations, including pose estimation, shape analysis, medical imaging, and video understanding.

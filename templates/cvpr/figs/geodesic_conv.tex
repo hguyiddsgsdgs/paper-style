@@ -1,0 +1,38 @@
+\begin{figure*}[t]
+    \centering
+    \begin{tikzpicture}[scale=0.8]
+        % Manifold representation
+        \draw[thick, fill=blue!10] plot[smooth cycle, tension=0.8] coordinates {(0,0) (2,0.5) (3,2) (2,3.5) (0,3) (-1,1.5)};
+        \node at (1,1.5) {$\mathcal{M}$};
+
+        % Point p
+        \filldraw[red] (1.5,2) circle (2pt) node[above right] {$p$};
+
+        % Geodesic ball
+        \draw[dashed, red] (1.5,2) circle (0.8);
+        \node[red] at (2.3,2.5) {$B_r(p)$};
+
+        % Tangent space
+        \draw[thick, fill=green!10] (6,1) -- (9,1) -- (9,3) -- (6,3) -- cycle;
+        \node at (7.5,2.5) {$T_p\mathcal{M}$};
+
+        % Exponential map arrow
+        \draw[->, thick, blue] (3,2) -- (5.5,2) node[midway, above] {$\log_p$};
+
+        % Points in tangent space
+        \filldraw[red] (7.5,2) circle (2pt) node[below] {$0$};
+        \filldraw[blue] (7.8,2.3) circle (1.5pt);
+        \filldraw[blue] (7.2,2.2) circle (1.5pt);
+        \filldraw[blue] (7.6,1.8) circle (1.5pt);
+
+        % Filter representation
+        \draw[thick, orange] (7.5,2) circle (0.5);
+        \node[orange] at (8.2,2) {$w(v)$};
+
+        % Convolution result
+        \draw[->, thick, purple] (9.5,2) -- (11,2) node[midway, above] {$\star_g$};
+        \filldraw[purple] (11.5,2) circle (2pt) node[right] {$(f \star_g w)(p)$};
+    \end{tikzpicture}
+    \caption{\textbf{Geodesic Convolution Illustration.} Left: A point $p$ on manifold $\mathcal{M}$ with geodesic ball $B_r(p)$. Middle: The logarithmic map $\log_p$ projects the neighborhood to tangent space $T_p\mathcal{M}$ where the filter $w(v)$ is defined. Right: Convolution produces the output feature.}
+    \label{fig:geodesic_conv}
+\end{figure*}

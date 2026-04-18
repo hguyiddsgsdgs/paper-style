@@ -1,0 +1,50 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: _main.aux
+Reallocating 'name_of_file' (item size: 1) to 17 items.
+The style file: ieeenat_fullname.bst
+Reallocating 'name_of_file' (item size: 1) to 14 items.
+Database file #1: 11_references.bib
+Warning--empty booktitle in thomas2018tensor
+You've used 23 entries,
+            2708 wiz_defined-function locations,
+            771 strings with 9429 characters,
+and the built_in function-call counts, 13870 in all, are:
+= -- 1208
+> -- 965
+< -- 17
++ -- 323
+- -- 300
+* -- 1139
+:= -- 2061
+add.period$ -- 69
+call.type$ -- 23
+change.case$ -- 166
+chr.to.int$ -- 23
+cite$ -- 47
+duplicate$ -- 604
+empty$ -- 1016
+format.name$ -- 337
+if$ -- 2948
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 24
+newline$ -- 123
+num.names$ -- 92
+pop$ -- 365
+preamble$ -- 1
+purify$ -- 144
+quote$ -- 0
+skip$ -- 511
+stack$ -- 0
+substring$ -- 562
+swap$ -- 137
+text.length$ -- 9
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 248
+warning$ -- 1
+while$ -- 108
+width$ -- 0
+write$ -- 297
+(There was 1 warning)

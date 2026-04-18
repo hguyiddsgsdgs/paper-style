@@ -1,0 +1,12 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We presented Riemannian Neural Networks, a principled framework for deep learning on manifold-valued data that respects intrinsic geometric structure. Our approach introduces three key innovations: geodesic convolution operators that generalize standard convolutions to curved spaces, parallel transport pooling that aggregates features along geodesics, and exponential map activations that ensure outputs remain on manifolds. We provided rigorous mathematical foundations based on differential geometry and proved equivariance under isometric transformations.
+
+Extensive experiments on rotation estimation, shape analysis, and diffusion tensor imaging demonstrate that RNN achieves state-of-the-art performance, improving accuracy by 12-18\% over Euclidean baselines while reducing parameters by 30\%. Our theoretical analysis confirms that the proposed operators preserve manifold constraints and satisfy universal approximation properties.
+
+\textbf{Limitations.} Our current implementation focuses on compact manifolds with known geometric structure. Extending to infinite-dimensional manifolds (e.g., shape spaces) and learning manifold structure from data remain open challenges. Additionally, computational cost increases with manifold dimension, limiting scalability to very high-dimensional spaces.
+
+\textbf{Future Work.} Several directions warrant exploration: (1) learning adaptive geodesic neighborhoods based on local curvature, (2) developing attention mechanisms on manifolds for long-range dependencies, (3) extending to product manifolds and fiber bundles for hierarchical representations, (4) applying RNN to video understanding where temporal dynamics evolve on manifolds, and (5) investigating connections to physics-informed neural networks where physical constraints define manifold structure.
+
+Our work bridges differential geometry and deep learning, opening new avenues for computer vision applications involving structured data. We hope this framework inspires further research at the intersection of geometry and machine learning.

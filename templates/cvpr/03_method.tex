@@ -1,0 +1,125 @@
+\section{Method}
+\label{sec:method}
+
+In this section, we present the mathematical foundations and architectural components of Riemannian Neural Networks. We begin with preliminaries on Riemannian geometry (\cref{sec:preliminaries}), then introduce our three core innovations: geodesic convolution (\cref{sec:geodesic_conv}), parallel transport pooling (\cref{sec:pooling}), and exponential map activations (\cref{sec:activations}). Finally, we describe the complete network architecture and training procedure (\cref{sec:architecture}). Figure~\ref{fig:geodesic_conv} illustrates the geodesic convolution operation, and Figure~\ref{fig:architecture} shows the overall network structure.
+
+\input{figs/geodesic_conv}
+\input{figs/architecture}
+
+\subsection{Riemannian Geometry Preliminaries}
+\label{sec:preliminaries}
+
+A \textbf{Riemannian manifold} $(\mathcal{M}, g)$ is a smooth manifold $\mathcal{M}$ equipped with a Riemannian metric $g$, which defines an inner product $g_p: T_p\mathcal{M} \times T_p\mathcal{M} \to \mathbb{R}$ on each tangent space $T_p\mathcal{M}$ at point $p \in \mathcal{M}$. The metric induces a notion of distance, angles, and curvature on the manifold.
+
+\textbf{Geodesics} are curves that locally minimize distance between points. Given a point $p \in \mathcal{M}$ and a tangent vector $v \in T_p\mathcal{M}$, the \textbf{exponential map} $\exp_p: T_p\mathcal{M} \to \mathcal{M}$ maps $v$ to a point on the manifold by following the geodesic starting at $p$ with initial velocity $v$ for unit time:
+\begin{equation}
+\exp_p(v) = \gamma_v(1), \quad \text{where } \gamma_v(0) = p, \; \dot{\gamma}_v(0) = v.
+\end{equation}
+The inverse operation, the \textbf{logarithmic map} $\log_p: \mathcal{M} \to T_p\mathcal{M}$, maps a point $q \in \mathcal{M}$ to the tangent vector $v$ such that $\exp_p(v) = q$.
+
+\textbf{Parallel transport} $\Gamma_{p \to q}: T_p\mathcal{M} \to T_q\mathcal{M}$ moves tangent vectors along geodesics while preserving their geometric properties (length and angles). This operation is crucial for comparing vectors at different points on the manifold.
+
+\textbf{Example Manifolds.} We focus on three important manifolds in computer vision:
+\begin{itemize}
+    \item \textbf{Special Orthogonal Group} $SO(n) = \{R \in \mathbb{R}^{n \times n} : R^\top R = I, \det(R) = 1\}$: rotation matrices.
+    \item \textbf{Symmetric Positive Definite Matrices} $\mathcal{S}_{++}^n = \{S \in \mathbb{R}^{n \times n} : S = S^\top, S \succ 0\}$: covariance descriptors.
+    \item \textbf{Grassmann Manifold} $Gr(k,n) = \{V \in \mathbb{R}^{n \times k} : V^\top V = I_k\}$: $k$-dimensional subspaces of $\mathbb{R}^n$.
+\end{itemize}
+
+\subsection{Geodesic Convolution}
+\label{sec:geodesic_conv}
+
+Standard convolution in Euclidean space computes weighted sums over local neighborhoods defined by translation. On manifolds, we replace translation with geodesic neighborhoods and Euclidean distance with Riemannian distance.
+
+\textbf{Geodesic Neighborhood.} For a point $p \in \mathcal{M}$ and radius $r > 0$, the geodesic ball is:
+\begin{equation}
+B_r(p) = \{q \in \mathcal{M} : d_g(p,q) < r\},
+\end{equation}
+where $d_g(p,q)$ is the Riemannian distance (length of the shortest geodesic connecting $p$ and $q$).
+
+\textbf{Geodesic Convolution Operator.} Given a manifold-valued signal $f: \mathcal{M} \to \mathbb{R}^C$ (with $C$ channels) and a learnable filter $w: T_0\mathcal{M} \to \mathbb{R}^{C \times C'}$, we define geodesic convolution at point $p$ as:
+\begin{equation}
+(f \star_g w)(p) = \int_{B_r(p)} w(\log_p(q)) \cdot f(q) \, d\mu_g(q),
+\label{eq:geodesic_conv}
+\end{equation}
+where $d\mu_g$ is the Riemannian volume measure. The logarithmic map $\log_p(q)$ maps neighborhood points to the tangent space at $p$, where the filter $w$ is defined.
+
+\textbf{Discretization.} In practice, we discretize the manifold using a finite set of points $\{p_i\}_{i=1}^N$ and approximate the integral:
+\begin{equation}
+(f \star_g w)(p_i) \approx \sum_{j: p_j \in B_r(p_i)} w(\log_{p_i}(p_j)) \cdot f(p_j) \cdot \omega_{ij},
+\end{equation}
+where $\omega_{ij}$ are quadrature weights accounting for the local volume distortion.
+
+\textbf{Filter Parameterization.} We parameterize filters using radial basis functions (RBFs) in the tangent space:
+\begin{equation}
+w(v) = \sum_{k=1}^K \alpha_k \phi(\|v - \mu_k\|_g),
+\end{equation}
+where $\{\mu_k\}$ are learnable centers, $\{\alpha_k\}$ are learnable weights, and $\phi$ is a Gaussian RBF. This ensures smooth interpolation and reduces the number of parameters.
+
+\subsection{Parallel Transport Pooling}
+\label{sec:pooling}
+
+Standard pooling operations (max, average) do not respect manifold geometry. We propose parallel transport pooling, which aggregates features while preserving their geometric relationships.
+
+\textbf{Riemannian Mean.} The Fréchet mean on a manifold is defined as:
+\begin{equation}
+\bar{p} = \argmin_{p \in \mathcal{M}} \sum_{i=1}^N d_g(p, p_i)^2.
+\end{equation}
+This generalizes the Euclidean mean and can be computed using Riemannian gradient descent.
+
+\textbf{Parallel Transport Pooling.} Given features $\{f_i \in T_{p_i}\mathcal{M}\}$ at points $\{p_i\}$, we:
+\begin{enumerate}
+    \item Compute the Riemannian mean $\bar{p}$ of $\{p_i\}$.
+    \item Parallel transport each feature to the mean: $\tilde{f}_i = \Gamma_{p_i \to \bar{p}}(f_i)$.
+    \item Aggregate in the tangent space: $\bar{f} = \frac{1}{N}\sum_{i=1}^N \tilde{f}_i$.
+\end{enumerate}
+
+This ensures that pooled features remain geometrically meaningful and can be compared directly in a common tangent space.
+
+\subsection{Exponential Map Activations}
+\label{sec:activations}
+
+To ensure network outputs remain on the manifold, we design activation functions using exponential and logarithmic maps.
+
+\textbf{Tangent Space Activation.} For a manifold-valued input $p \in \mathcal{M}$, we:
+\begin{enumerate}
+    \item Map to tangent space: $v = \log_{\mu}(p)$, where $\mu$ is a learnable reference point.
+    \item Apply nonlinearity: $\tilde{v} = \sigma(v)$, where $\sigma$ is a standard activation (ReLU, tanh).
+    \item Map back to manifold: $\tilde{p} = \exp_{\mu}(\tilde{v})$.
+\end{enumerate}
+
+\textbf{Manifold-Specific Activations.} For $SO(n)$, we use the matrix exponential and logarithm. For $\mathcal{S}_{++}^n$, we use:
+\begin{equation}
+\exp_I(V) = \exp(V), \quad \log_I(S) = \log(S),
+\end{equation}
+where $\exp$ and $\log$ are matrix exponential and logarithm at the identity.
+
+\subsection{Network Architecture and Training}
+\label{sec:architecture}
+
+\textbf{Layer Structure.} A Riemannian neural network layer consists of:
+\begin{equation}
+h^{(\ell+1)} = \sigma_g\left(f^{(\ell)} \star_g w^{(\ell)} + b^{(\ell)}\right),
+\end{equation}
+where $f^{(\ell)}$ is the input feature, $w^{(\ell)}$ is the geodesic filter, $b^{(\ell)}$ is a bias term (in tangent space), and $\sigma_g$ is the exponential map activation.
+
+\textbf{Complete Architecture.} Our network consists of:
+\begin{itemize}
+    \item Input layer: maps raw data to manifold representation
+    \item $L$ Riemannian convolutional layers with geodesic convolution
+    \item Parallel transport pooling after every 2 layers
+    \item Exponential map activations between layers
+    \item Output layer: maps to task-specific space (e.g., classification logits)
+\end{itemize}
+
+\textbf{Riemannian Backpropagation.} Gradients are computed using the chain rule on manifolds. For a loss $\mathcal{L}$, the Riemannian gradient at point $p$ is:
+\begin{equation}
+\text{grad}_p \mathcal{L} = g_p^{-1}(d\mathcal{L}_p),
+\end{equation}
+where $d\mathcal{L}_p$ is the differential and $g_p^{-1}$ is the inverse metric tensor. We use Riemannian SGD with retraction:
+\begin{equation}
+p_{t+1} = \text{Retr}_{p_t}(-\eta \cdot \text{grad}_{p_t} \mathcal{L}),
+\end{equation}
+where $\text{Retr}$ is a retraction operator (approximation of exponential map) and $\eta$ is the learning rate.
+
+\textbf{Computational Complexity.} Geodesic convolution has complexity $O(N \cdot K \cdot C \cdot C')$, where $N$ is the number of points, $K$ is the filter size, and $C, C'$ are input/output channels. This is comparable to standard convolution when $K$ is small. Parallel transport and exponential maps add $O(n^3)$ cost per point for $n$-dimensional manifolds, which is negligible for typical manifold dimensions ($n \leq 10$).

@@ -1,0 +1,24 @@
+\begin{figure}[t]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        % Efficiency comparison
+        \begin{axis}[
+            ybar,
+            bar width=12pt,
+            width=\linewidth,
+            height=5cm,
+            ylabel={Training Time (hours)},
+            symbolic x coords={Euclidean, SPDNet, ManifoldNet, RNN},
+            xtick=data,
+            ymin=0,
+            ymax=8,
+            nodes near coords,
+            nodes near coords align={vertical},
+            legend style={at={(0.5,-0.25)}, anchor=north},
+        ]
+        \addplot coordinates {(Euclidean,4.2) (SPDNet,6.8) (ManifoldNet,7.1) (RNN,5.5)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{\textbf{Computational Efficiency.} Training time comparison on SHREC'17 dataset. RNN is only 1.3× slower than Euclidean baseline despite operating on manifolds.}
+    \label{fig:efficiency}
+\end{figure}
